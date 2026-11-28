@@ -28,8 +28,8 @@ export default function HomePage() {
                 id="hero-heading"
                 className="font-display text-[clamp(3.5rem,16vw,6.5rem)] leading-[0.82] lg:text-[clamp(5rem,8.4vw,7rem)]"
               >
-                <span className="block">Menos pantalla.</span>
-                <span className="block text-arcade-yellow">Más quilombo.</span>
+                <span className="block">Juntá a la banda.</span>
+                <span className="block text-arcade-yellow">Que arranque el juego.</span>
               </h1>
               <p className="max-w-[38ch] text-lg text-muted-foreground md:text-xl">
                 Party games para jugar en persona, con un solo celular. Sin registro y sin
