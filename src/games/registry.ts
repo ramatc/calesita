@@ -26,4 +26,7 @@ export const GAME_SCREENS: Partial<Record<GameSlug, ComponentType>> = {
   "olimpiadas-calesita": dynamic(() => import("@/games/olimpiadas-calesita/screen")),
   "la-rosca": dynamic(() => import("@/games/la-rosca/screen")),
   "preguntados-calesita": dynamic(() => import("@/games/preguntados-calesita/screen")),
+  "el-espia": dynamic(() => import("@/games/el-espia/screen")),
+  "misma-onda": dynamic(() => import("@/games/misma-onda/screen")),
+  "silaba-bomba": dynamic(() => import("@/games/silaba-bomba/screen")),
 };

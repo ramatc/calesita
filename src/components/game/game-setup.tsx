@@ -20,9 +20,11 @@ type GameSetupProps = {
   onStart: (players: number) => void;
   /** Game-specific options, shown between the player count and the start button. */
   children?: (players: number) => ReactNode;
+  /** Blocks the start button when the chosen options need more players. */
+  canStart?: (players: number) => boolean;
 };
 
-export function GameSetup({ game, onStart, children }: GameSetupProps) {
+export function GameSetup({ game, onStart, children, canStart }: GameSetupProps) {
   const stored = usePersistentStore(playerCountStore);
   const { min, max } = game.players;
   const players = Math.min(max, Math.max(min, stored ?? DEFAULT_PLAYERS));
@@ -100,6 +102,7 @@ export function GameSetup({ game, onStart, children }: GameSetupProps) {
         variant="marquee"
         size="xl"
         className="sticky bottom-3 z-10 mt-auto w-full"
+        disabled={canStart ? !canStart(players) : false}
         onClick={start}
       >
         Empezar

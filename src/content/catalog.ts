@@ -13,6 +13,9 @@ import { RULES as CONFESIONES_ANONIMAS_RULES } from "@/content/confesiones-anoni
 import { RULES as OLIMPIADAS_CALESITA_RULES } from "@/content/olimpiadas-calesita";
 import { RULES as PREGUNTADOS_CALESITA_RULES } from "@/content/preguntados-calesita";
 import { RULES as LA_ROSCA_RULES } from "@/content/la-rosca";
+import { RULES as EL_ESPIA_RULES } from "@/content/el-espia";
+import { RULES as MISMA_ONDA_RULES } from "@/content/misma-onda";
+import { RULES as SILABA_BOMBA_RULES } from "@/content/silaba-bomba";
 import type { GameDefinition, GameSlug } from "@/types/game";
 
 export const GAMES: readonly GameDefinition[] = [
@@ -213,6 +216,42 @@ export const GAMES: readonly GameDefinition[] = [
     difficulty: "medium",
     status: "available",
     rules: LA_ROSCA_RULES,
+  },
+  {
+    slug: "el-espia",
+    name: "El espía",
+    description: "Todos saben dónde están, menos uno. Que no se te escape el lugar.",
+    category: "social",
+    players: { min: 3, max: 12 },
+    durationMinutes: { min: 10, max: 20 },
+    materials: [],
+    difficulty: "medium",
+    status: "available",
+    rules: EL_ESPIA_RULES,
+  },
+  {
+    slug: "misma-onda",
+    name: "Misma onda",
+    description: "Una pista, un dial y un objetivo escondido. ¿Están en la misma onda?",
+    category: "classic",
+    players: { min: 2, max: 16 },
+    durationMinutes: { min: 20, max: 30 },
+    materials: [],
+    difficulty: "easy",
+    status: "available",
+    rules: MISMA_ONDA_RULES,
+  },
+  {
+    slug: "silaba-bomba",
+    name: "Sílaba bomba",
+    description: "El celular es la bomba. Decí una palabra con la sílaba y pasala antes de que explote.",
+    category: "classic",
+    players: { min: 3, max: 12 },
+    durationMinutes: { min: 10, max: 20 },
+    materials: [],
+    difficulty: "medium",
+    status: "available",
+    rules: SILABA_BOMBA_RULES,
   },
 ];
 

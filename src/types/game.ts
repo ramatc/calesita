@@ -22,7 +22,10 @@ export type GameSlug =
   | "estatuas-imposibles"
   | "un-minuto-para-ganar"
   | "olimpiadas-calesita"
-  | "la-rosca";
+  | "la-rosca"
+  | "el-espia"
+  | "misma-onda"
+  | "silaba-bomba";
 
 export type NumericRange = {
   min: number;

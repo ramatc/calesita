@@ -44,6 +44,31 @@ const ILLUSTRATIONS: Record<GameSlug, ReactNode> = {
       <circle cx="60" cy="58" r="7" fill={LIGHT} />
     </>
   ),
+  "el-espia": (
+    <>
+      <path d="M80 18c-18 0-30 12-32 30h64c-2-18-14-30-32-30Z" fill={INK} />
+      <path d="M36 48h88v8H36Z" fill={INK} />
+      <circle cx="80" cy="74" r="20" fill={LIGHT} />
+      <circle cx="112" cy="86" r="16" fill="none" stroke={VIOLET} strokeWidth="7" />
+      <path d="m123 97 14 14" stroke={VIOLET} strokeWidth="8" strokeLinecap="round" />
+    </>
+  ),
+  "misma-onda": (
+    <>
+      <path d="M22 92a58 58 0 0 1 116 0Z" fill={LIGHT} />
+      <path d="M74 92 64 36a58 58 0 0 1 32 0L86 92Z" fill={VIOLET} />
+      <path d="m80 92 30-44" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+      <circle cx="80" cy="92" r="9" fill={INK} />
+    </>
+  ),
+  "silaba-bomba": (
+    <>
+      <circle cx="72" cy="72" r="34" fill={INK} />
+      <path d="M92 46c4-12 12-18 24-18" stroke={INK} strokeWidth="7" strokeLinecap="round" fill="none" />
+      <path d="M60 64h24M60 80h16" stroke={LIGHT} strokeWidth="7" strokeLinecap="round" />
+      <path d="m122 14 4 10 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1Z" fill={VIOLET} />
+    </>
+  ),
   "la-rosca": (
     <>
       <circle cx="80" cy="60" r="40" stroke={LIGHT} strokeWidth="14" fill="none" strokeDasharray="10 7" />
