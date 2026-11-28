@@ -6,7 +6,6 @@ import { ArcadePanel } from "@/components/arcade/arcade-surface";
 import { CheckerBand } from "@/components/arcade/checker-band";
 import { PixelLabel } from "@/components/arcade/pixel-type";
 import { HeroStage } from "@/components/brand/hero-stage";
-import { SloganMarquee } from "@/components/brand/slogan-marquee";
 import { CategoryCard } from "@/components/catalog/category-card";
 import { LaBarra } from "@/components/barra/la-barra";
 import { FeaturedGames } from "@/components/catalog/featured-games";
@@ -28,8 +27,8 @@ export default function HomePage() {
                 id="hero-heading"
                 className="font-display text-[clamp(3.5rem,16vw,6.5rem)] leading-[0.82] lg:text-[clamp(5rem,8.4vw,7rem)]"
               >
-                <span className="block">Juntá a la banda.</span>
-                <span className="block text-arcade-yellow">Que arranque el juego.</span>
+                <span className="block">Armá la ronda.</span>
+                <span className="block text-arcade-yellow">Que gire la calesita.</span>
               </h1>
               <p className="max-w-[38ch] text-lg text-muted-foreground md:text-xl">
                 Party games para jugar en persona, con un solo celular. Sin registro y sin
@@ -54,7 +53,6 @@ export default function HomePage() {
         </ArcadePanel>
       </div>
 
-      <SloganMarquee />
 
       <section aria-labelledby="featured-heading" className="surface-light">
         <div className="mx-auto w-full max-w-6xl px-5 pt-16 pb-20">
