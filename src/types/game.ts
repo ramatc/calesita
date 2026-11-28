@@ -25,7 +25,10 @@ export type GameSlug =
   | "la-rosca"
   | "el-espia"
   | "misma-onda"
-  | "silaba-bomba";
+  | "silaba-bomba"
+  | "una-sola-pista"
+  | "tres-rondas"
+  | "la-mayoria-manda";
 
 export type NumericRange = {
   min: number;

@@ -16,6 +16,9 @@ import { RULES as LA_ROSCA_RULES } from "@/content/la-rosca";
 import { RULES as EL_ESPIA_RULES } from "@/content/el-espia";
 import { RULES as MISMA_ONDA_RULES } from "@/content/misma-onda";
 import { RULES as SILABA_BOMBA_RULES } from "@/content/silaba-bomba";
+import { RULES as UNA_SOLA_PISTA_RULES } from "@/content/una-sola-pista";
+import { RULES as TRES_RONDAS_RULES } from "@/content/tres-rondas";
+import { RULES as LA_MAYORIA_MANDA_RULES } from "@/content/la-mayoria-manda";
 import type { GameDefinition, GameSlug } from "@/types/game";
 
 export const GAMES: readonly GameDefinition[] = [
@@ -252,6 +255,43 @@ export const GAMES: readonly GameDefinition[] = [
     difficulty: "medium",
     status: "available",
     rules: SILABA_BOMBA_RULES,
+  },
+  {
+    slug: "una-sola-pista",
+    name: "Una sola pista",
+    description: "Todos ayudan a adivinar con una pista. Si dos dicen lo mismo, se borran.",
+    category: "social",
+    players: { min: 3, max: 10 },
+    durationMinutes: { min: 15, max: 25 },
+    materials: [],
+    difficulty: "easy",
+    status: "available",
+    rules: UNA_SOLA_PISTA_RULES,
+  },
+  {
+    slug: "tres-rondas",
+    name: "Tres rondas",
+    description: "Las mismas cartas tres veces: primero hablando, después con una palabra y al final sin hablar.",
+    category: "classic",
+    players: { min: 4, max: 16 },
+    durationMinutes: { min: 30, max: 45 },
+    materials: [],
+    difficulty: "medium",
+    status: "available",
+    rules: TRES_RONDAS_RULES,
+  },
+  {
+    slug: "la-mayoria-manda",
+    name: "La mayoría manda",
+    description: "Encuestamos a cien personas. Adiviná lo que respondió la mayoría.",
+    category: "classic",
+    players: { min: 4, max: 16 },
+    durationMinutes: { min: 20, max: 30 },
+    materials: [],
+    difficulty: "easy",
+    // Its survey numbers are placeholders; it ships once real results replace them.
+    status: "coming-soon",
+    rules: LA_MAYORIA_MANDA_RULES,
   },
 ];
 

@@ -12,6 +12,8 @@ const NAMES_BY_CATEGORY = {
     "La Rosca",
     "Misma onda",
     "Sílaba bomba",
+    "Tres rondas",
+    "La mayoría manda",
   ],
   social: [
     "El infiltrado",
@@ -20,6 +22,7 @@ const NAMES_BY_CATEGORY = {
     "Defendé lo indefendible",
     "Confesiones anónimas",
     "El espía",
+    "Una sola pista",
   ],
   physical: [
     "Desafío relámpago",
@@ -31,13 +34,13 @@ const NAMES_BY_CATEGORY = {
 };
 
 describe("game catalog", () => {
-  it("lists the 19 games in their categories", () => {
+  it("lists the 22 games in their categories", () => {
     for (const [category, names] of Object.entries(NAMES_BY_CATEGORY)) {
       expect(
         GAMES.filter((game) => game.category === category).map((game) => game.name),
       ).toEqual(names);
     }
-    expect(GAMES).toHaveLength(19);
+    expect(GAMES).toHaveLength(22);
   });
 
   it("has unique slugs", () => {

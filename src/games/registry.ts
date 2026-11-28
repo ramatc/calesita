@@ -29,4 +29,7 @@ export const GAME_SCREENS: Partial<Record<GameSlug, ComponentType>> = {
   "el-espia": dynamic(() => import("@/games/el-espia/screen")),
   "misma-onda": dynamic(() => import("@/games/misma-onda/screen")),
   "silaba-bomba": dynamic(() => import("@/games/silaba-bomba/screen")),
+  "una-sola-pista": dynamic(() => import("@/games/una-sola-pista/screen")),
+  "tres-rondas": dynamic(() => import("@/games/tres-rondas/screen")),
+  // "la-mayoria-manda" waits for real survey data; see src/content/la-mayoria-manda.ts.
 };

@@ -69,6 +69,29 @@ const ILLUSTRATIONS: Record<GameSlug, ReactNode> = {
       <path d="m122 14 4 10 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1Z" fill={VIOLET} />
     </>
   ),
+  "una-sola-pista": (
+    <>
+      <rect x="30" y="24" width="56" height="40" rx="8" fill={LIGHT} />
+      <rect x="74" y="56" width="56" height="40" rx="8" fill={VIOLET} />
+      <path d="M44 44h28M88 76h28" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+    </>
+  ),
+  "tres-rondas": (
+    <>
+      <rect x="22" y="30" width="40" height="60" rx="8" fill={LIGHT} />
+      <rect x="60" y="22" width="40" height="60" rx="8" fill={VIOLET} />
+      <rect x="98" y="30" width="40" height="60" rx="8" fill={LIGHT} />
+      <path d="M42 50v20M76 42v20M86 42v20M108 50v20M118 50v20M128 50v20" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+    </>
+  ),
+  "la-mayoria-manda": (
+    <>
+      <rect x="34" y="16" width="92" height="88" rx="10" fill={INK} />
+      <rect x="44" y="26" width="72" height="16" rx="4" fill={LIGHT} />
+      <rect x="44" y="48" width="72" height="16" rx="4" fill={VIOLET} />
+      <rect x="44" y="70" width="72" height="16" rx="4" fill={LIGHT} />
+    </>
+  ),
   "la-rosca": (
     <>
       <circle cx="80" cy="60" r="40" stroke={LIGHT} strokeWidth="14" fill="none" strokeDasharray="10 7" />
