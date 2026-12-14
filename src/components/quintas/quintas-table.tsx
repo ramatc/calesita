@@ -80,7 +80,7 @@ export function QuintasTable({ rows, onDetails }: { rows: readonly QuintaRow[]; 
 
   return (
     <div className="surface-light arcade-edge overflow-hidden rounded-arcade-card shadow-arcade">
-      <div className="max-h-[75vh] overflow-auto">
+      <div className="relative max-h-[75vh] overflow-auto">
         <table className="w-full min-w-[60rem] border-separate border-spacing-0 text-sm">
           <thead>
             <tr className="text-left text-xs font-bold tracking-wide text-arcade-muted uppercase">

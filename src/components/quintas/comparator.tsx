@@ -119,7 +119,7 @@ export function Comparator({
         </label>
       </div>
       <PriceChart rows={rows} />
-      <div className="-mx-4 overflow-x-auto px-4 sm:-mx-5 sm:px-5">
+      <div className="relative -mx-4 overflow-x-auto px-4 sm:-mx-5 sm:px-5">
         <table className="w-full min-w-[36rem] border-separate border-spacing-0 text-sm" style={{ tableLayout: "fixed" }}>
           <colgroup>
             <col className="w-32 sm:w-40" />
