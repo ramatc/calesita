@@ -11,90 +11,120 @@ export const metadata: Metadata = {
 const ars = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
 
 const AVAILABILITY: Record<Quinta["availability"], { label: string; className: string }> = {
-  available: { label: "Disponible", className: "bg-arcade-yellow text-arcade-ink" },
-  unavailable: { label: "Ocupada", className: "bg-destructive text-white" },
-  unknown: { label: "Sin confirmar", className: "bg-secondary" },
+  available: { label: "Disponible", className: "bg-emerald-100 text-emerald-900" },
+  unavailable: { label: "Ocupada", className: "bg-red-100 text-red-900" },
+  unknown: { label: "Sin confirmar", className: "bg-slate-100 text-slate-700" },
 };
 
-function QuintaCard({ quinta }: { quinta: Quinta }) {
+const RANK = { available: 0, unknown: 1, unavailable: 2 } as const;
+
+const HEADERS = [
+  "Quinta",
+  "Estado",
+  "Total",
+  "Por persona",
+  "Dorm.",
+  "Camas",
+  "Baños",
+  "Capacidad",
+  "Pileta",
+  "Calificación",
+  "Cancelación",
+  "A favor",
+  "En contra",
+] as const;
+
+function List({ items, className }: { items: readonly string[]; className?: string }) {
+  return (
+    <ul className={cn("flex min-w-48 flex-col gap-1", className)}>
+      {items.map((item) => <li key={item}>{item}</li>)}
+    </ul>
+  );
+}
+
+function Row({ quinta }: { quinta: Quinta }) {
   const status = AVAILABILITY[quinta.availability];
-  const rows = [
-    ["Capacidad", quinta.capacity],
-    ["Dormitorios", quinta.bedrooms ?? "Sin datos"],
-    ["Camas", quinta.beds],
-    ["Baños", quinta.bathrooms],
-    ["Pileta", quinta.pool],
-    ["Calificación", quinta.rating ?? "—"],
-    ["Cancelación", quinta.cancellation ?? "—"],
-  ] as const;
 
   return (
-    <article
-      className={cn(
-        "arcade-edge flex flex-col gap-4 rounded-arcade-panel bg-card p-5",
-        quinta.availability === "unavailable" && "opacity-70",
-      )}
-    >
-      <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-        <span className={cn("rounded-full px-2.5 py-0.5", status.className)}>{status.label}</span>
-        <span className="text-muted-foreground">{quinta.source}</span>
-        {quinta.badge && <span className="rounded-full border-2 border-arcade-ink px-2.5 py-0.5">{quinta.badge}</span>}
-      </div>
-      <div>
-        <h2 className="font-display text-3xl leading-tight">{quinta.name}</h2>
-        <p className="text-muted-foreground">{quinta.location}</p>
-      </div>
-      <div>
-        {quinta.totalArs !== null ? (
-          <>
-            <p className="font-display text-4xl text-arcade-yellow" data-tabular>{ars.format(quinta.totalArs)}</p>
-            <p className="text-sm">≈ {ars.format(perPerson(quinta.totalArs))} por persona</p>
-          </>
-        ) : (
-          <p className="font-display text-2xl">Sin precio</p>
+    <tr className={cn("border-t border-slate-200 align-top", quinta.availability === "unavailable" && "text-slate-500")}>
+      <th scope="row" className="sticky left-0 min-w-56 bg-white p-3 text-left font-normal">
+        <span className="block font-semibold text-slate-900">{quinta.name}</span>
+        <span className="block text-slate-500">{quinta.location} · {quinta.source}</span>
+        {quinta.badge && (
+          <span className="mt-1 inline-block rounded bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-900">
+            {quinta.badge}
+          </span>
         )}
-        <p className="text-sm text-muted-foreground">{quinta.priceLabel}</p>
-      </div>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-        {rows.map(([label, value]) => (
-          <div key={label} className="contents">
-            <dt className="font-semibold text-muted-foreground">{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <ul className="flex flex-col gap-1 text-sm">
-        {quinta.highlights.map((item) => <li key={item}>✓ {item}</li>)}
-        {quinta.watchOuts.map((item) => <li key={item} className="text-muted-foreground">⚠ {item}</li>)}
-      </ul>
-      <div className="mt-auto flex flex-wrap gap-3 font-semibold">
-        <a href={quinta.url} target="_blank" rel="noreferrer" className="underline">Ver publicación</a>
-        {quinta.videoUrl && <a href={quinta.videoUrl} target="_blank" rel="noreferrer" className="underline">Ver video</a>}
-      </div>
-    </article>
+        <span className="mt-1 flex gap-3 text-sm">
+          <a href={quinta.url} target="_blank" rel="noreferrer" className="text-blue-700 underline">Publicación</a>
+          {quinta.videoUrl && (
+            <a href={quinta.videoUrl} target="_blank" rel="noreferrer" className="text-blue-700 underline">Video</a>
+          )}
+        </span>
+      </th>
+      <td className="p-3">
+        <span className={cn("whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-semibold", status.className)}>
+          {status.label}
+        </span>
+      </td>
+      <td className="p-3">
+        <span className="block whitespace-nowrap font-semibold text-slate-900 tabular-nums">
+          {quinta.totalArs !== null ? ars.format(quinta.totalArs) : "—"}
+        </span>
+        <span className="block min-w-40 text-xs text-slate-500">{quinta.priceLabel}</span>
+      </td>
+      <td className="whitespace-nowrap p-3 tabular-nums">
+        {quinta.totalArs !== null ? ars.format(perPerson(quinta.totalArs)) : "—"}
+      </td>
+      <td className="p-3 text-center">{quinta.bedrooms ?? "—"}</td>
+      <td className="min-w-32 p-3">{quinta.beds}</td>
+      <td className="min-w-24 p-3">{quinta.bathrooms}</td>
+      <td className="min-w-28 p-3">{quinta.capacity}</td>
+      <td className="min-w-32 p-3">{quinta.pool}</td>
+      <td className="min-w-32 p-3">{quinta.rating ?? "—"}</td>
+      <td className="min-w-32 p-3">{quinta.cancellation ?? "—"}</td>
+      <td className="p-3"><List items={quinta.highlights} /></td>
+      <td className="p-3"><List items={quinta.watchOuts} className="text-red-800" /></td>
+    </tr>
   );
 }
 
 export default function QuintasPage() {
-  const sorted = [...QUINTAS].sort((a, b) => {
-    const rank = { available: 0, unknown: 1, unavailable: 2 } as const;
-    return rank[a.availability] - rank[b.availability] || (a.totalArs ?? Infinity) - (b.totalArs ?? Infinity);
-  });
+  const sorted = [...QUINTAS].sort(
+    (a, b) => RANK[a.availability] - RANK[b.availability] || (a.totalArs ?? Infinity) - (b.totalArs ?? Infinity),
+  );
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-3 py-8 sm:px-5">
-      <header className="flex flex-col gap-2">
-        <h1 className="font-display text-6xl leading-none">Quintas</h1>
-        <p className="text-lg">
-          {TRIP.dates} · {TRIP.guests} personas · precios totales con limpieza, ordenados de menor a mayor.
+    <main className="mx-auto w-full max-w-[96rem] px-3 py-8 font-sans sm:px-5">
+      <div className="rounded-lg bg-white p-4 text-slate-800 shadow-sm sm:p-6">
+        <h1 className="text-2xl font-bold text-slate-900">Comparación de quintas</h1>
+        <p className="mt-1 text-slate-700">
+          {TRIP.dates} · {TRIP.guests} personas · ordenadas por disponibilidad y precio total (limpieza incluida).
         </p>
-        <p className="text-sm text-muted-foreground">
-          Airbnb cotiza en USD: convertido con {TRIP.rateNote}. Las de Alquileres Pilar piden seña del 50% y
-          depósito de USD 300; ingreso 10 h y salida 20 h.
+        <p className="mt-1 text-sm text-slate-500">
+          Precios de Airbnb convertidos de USD con {TRIP.rateNote}. Alquileres Pilar pide seña del 50% y depósito
+          de USD 300; ingreso 10 h, salida 20 h; sábanas y toallas no incluidas.
         </p>
-      </header>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {sorted.map((quinta) => <QuintaCard key={quinta.id} quinta={quinta} />)}
+        <div className="mt-5 overflow-x-auto rounded-md border border-slate-200">
+          <table className="w-full border-collapse text-sm">
+            <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-600">
+              <tr>
+                {HEADERS.map((header, index) => (
+                  <th
+                    key={header}
+                    scope="col"
+                    className={cn("whitespace-nowrap p-3 font-semibold", index === 0 && "sticky left-0 bg-slate-50")}
+                  >
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {sorted.map((quinta) => <Row key={quinta.id} quinta={quinta} />)}
+            </tbody>
+          </table>
+        </div>
       </div>
     </main>
   );
