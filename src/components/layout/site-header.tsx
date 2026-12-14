@@ -20,6 +20,7 @@ const NAV_LINKS = [
   { href: "/juegos", label: "Juegos", section: "/juegos" },
   { href: "/#categorias", label: "Categorías", section: null },
   { href: "/salon-de-la-fama", label: "Salón de la Fama", section: "/salon-de-la-fama" },
+  { href: "/quintas", label: "Quintas", section: "/quintas" },
 ] as const;
 
 function isCurrent(pathname: string, section: string | null) {
